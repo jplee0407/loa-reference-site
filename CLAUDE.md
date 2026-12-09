@@ -79,5 +79,4 @@ docs/                # AI-DLC 산출물 (intent · inception · construction · 
 명령: `npm test` (단위), `npm run e2e` (브라우저 시나리오), `npm run serve` (로컬 확인 http://localhost:8080).
 
 ## 7. 배운 점 (AI 실수 재발 방지)
-
-- (아직 없음)
+- (BOLT-01) 외화 금액을 부동소수로 더하면 0.1 + 0.2 문제가 생긴다 → 금액은 최소 단위 정수로만 다룬다.
