@@ -3,6 +3,7 @@ import * as store from './store.js';
 import { html, render, toast } from './ui.js';
 import * as pub from './pages/public.js';
 import * as mem from './pages/member.js';
+import * as ord from './pages/order.js';
 
 const routes = [
   ['/', pub.home],
@@ -19,6 +20,12 @@ const routes = [
   ['/signup', mem.signup],
   ['/me', mem.myInfo],
   ['/inquiry', mem.inquiry],
+  ['/order/new/:productId', ord.orderNew],
+  ['/mypage', ord.mypage],
+  ['/mypage/orders/:id', ord.orderDetail],
+  ['/doc/quote/:id', ord.quoteDoc],
+  ['/doc/contract/:id', ord.contractDoc],
+  ['/doc/loa/:id', ord.loaDoc],
 ];
 
 function match(path) {
