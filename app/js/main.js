@@ -2,6 +2,7 @@
 import * as store from './store.js';
 import { html, render, toast } from './ui.js';
 import * as pub from './pages/public.js';
+import * as mem from './pages/member.js';
 
 const routes = [
   ['/', pub.home],
@@ -14,6 +15,10 @@ const routes = [
   ['/discuss', pub.discuss],
   ['/terms', pub.terms],
   ['/privacy', pub.privacy],
+  ['/login', mem.login],
+  ['/signup', mem.signup],
+  ['/me', mem.myInfo],
+  ['/inquiry', mem.inquiry],
 ];
 
 function match(path) {
