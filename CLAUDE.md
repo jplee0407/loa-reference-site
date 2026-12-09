@@ -82,3 +82,4 @@ docs/                # AI-DLC 산출물 (intent · inception · construction · 
 - (BOLT-01) 외화 금액을 부동소수로 더하면 0.1 + 0.2 문제가 생긴다 → 금액은 최소 단위 정수로만 다룬다.
 - (BOLT-04) 해시 라우터에서 쿼리 문자열을 경로와 함께 비교해 화면을 못 찾았다 → `?` 앞까지만 경로로 비교한다.
 - (BOLT-06) 계약서 해시를 화면 HTML로 계산하면 표시 변경만으로 해시가 바뀐다 → `canonicalText`(필드만 정렬한 원문)로 계산한다.
+- (BOLT-07) headless Chromium은 한글 다운로드 파일명을 "download"로 바꾼다 → E2E는 파일명이 아니라 파일 내용으로 확인한다. 엑셀 다운로드는 `ui.downloadXlsx` 하나만 쓴다.

@@ -4,6 +4,7 @@ import { html, render, toast } from './ui.js';
 import * as pub from './pages/public.js';
 import * as mem from './pages/member.js';
 import * as ord from './pages/order.js';
+import * as adm from './pages/admin.js';
 
 const routes = [
   ['/', pub.home],
@@ -26,6 +27,20 @@ const routes = [
   ['/doc/quote/:id', ord.quoteDoc],
   ['/doc/contract/:id', ord.contractDoc],
   ['/doc/loa/:id', ord.loaDoc],
+  ['/admin', adm.dashboard],
+  ['/admin/products', adm.products],
+  ['/admin/products/:id', adm.productEdit],
+  ['/admin/import', adm.importPage],
+  ['/admin/categories', adm.categories],
+  ['/admin/orders', adm.orders],
+  ['/admin/orders/new', adm.manualOrder],
+  ['/admin/orders/:id', adm.orderAdmin],
+  ['/admin/quotes', adm.quotes],
+  ['/admin/members', adm.members],
+  ['/admin/inquiries', adm.inquiries],
+  ['/admin/notices', adm.noticesAdmin],
+  ['/admin/mails', adm.mails],
+  ['/admin/audit', adm.audit],
 ];
 
 function match(path) {
@@ -74,7 +89,7 @@ function layout(user, path) {
     <a href="#/discuss" class="discuss">논의 포인트</a>
     <button id="demo-reset" class="link">데이터 초기화</button>
   </div>
-  ${isAdminArea ? html`<header class="admin-h"><b>관리자 화면 (다음 Bolt)</b></header>` : html`
+  ${isAdminArea ? adm.adminHeader(user, path) : html`
   <header class="site">
     <div class="wrap">
       <a href="#/" class="logo"><b>LOA</b> 참조권 센터<small>㈜티오이십일</small></a>

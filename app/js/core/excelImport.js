@@ -2,6 +2,7 @@
 import { BANDS, isBandCode, bandRank } from './bands.js';
 import { toMinor, CURRENCIES } from './pricing.js';
 import { isValidCas } from './validate.js';
+import { addDays } from './numbering.js';
 
 export const COLUMNS = Object.freeze([
   { key: 'categoryCode', header: '카테고리 코드', required: true },
@@ -117,7 +118,7 @@ export function applyImport(products, results, { newId, today }) {
       if (i < 0) continue;
       const old = out[i];
       // 이전 가격은 어제까지 유효로 닫고 새 가격을 오늘부터 적용 (기간 관리 — 가이드 4.2)
-      const closed = (old.prices || []).map((p) => (p.validTo ? p : { ...p, validTo: dayBefore(today) }));
+      const closed = (old.prices || []).map((p) => (p.validTo ? p : { ...p, validTo: addDays(today, -1) }));
       out[i] = { ...old, ...r.data, prices: [...closed, ...prices] };
       updated++;
     } else {
@@ -128,9 +129,3 @@ export function applyImport(products, results, { newId, today }) {
   return { products: out, created, updated };
 }
 
-function dayBefore(iso) {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() - 1);
-  const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
